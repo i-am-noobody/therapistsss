@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  THERAPIST
+  CLIENT
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  password      String?
+  role          UserRole @default(CLIENT)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  appointments  Appointment[]
+}
+
+model TherapistProfile {
+  id               String @id @default(cuid())
+
+  fullName         String
+  title            String
+
+  bio              String @db.Text
+
+  yearsExperience  Int
+
+  profileImage     String?
+
+  phone            String?
+  location         String?
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  services         Service[]
+  experiences      Experience[]
+}
+
+model Experience {
+  id               String @id @default(cuid())
+
+  title            String
+  organization     String
+
+  startDate        DateTime
+  endDate          DateTime?
+
+  description      String @db.Text
+
+  therapistId      String
+  therapist        TherapistProfile @relation(fields:[therapistId], references:[id])
+
+  createdAt        DateTime @default(now())
+}
+
+model Service {
+  id               String @id @default(cuid())
+
+  title            String
+  description      String @db.Text
+
+  duration         Int
+
+  price            Decimal
+
+  therapistId      String
+
+  therapist        TherapistProfile @relation(fields:[therapistId], references:[id])
+
+  createdAt        DateTime @default(now())
+}
+
+model Appointment {
+  id                String @id @default(cuid())
+
+  clientName        String
+  clientEmail       String
+  clientPhone       String?
+
+  startTime         DateTime
+  endTime           DateTime
+
+  status            AppointmentStatus @default(PENDING)
+
+  googleEventId     String?
+
+  serviceId         String
+  service           Service @relation(fields:[serviceId], references:[id])
+
+  userId            String?
+  user              User? @relation(fields:[userId], references:[id])
+
+  createdAt         DateTime @default(now())
+}
+
+model BlogPost {
+  id               String @id @default(cuid())
+
+  title            String
+  slug             String @unique
+
+  excerpt          String @db.Text
+  content          String @db.Text
+
+  coverImage       String?
+
+  published        Boolean @default(false)
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

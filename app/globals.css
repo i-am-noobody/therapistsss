@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* =========================
+   THERAPIST DESIGN SYSTEM
+   Earthy Calm Palette
+========================= */
+
+:root {
+  /* Base */
+  --background: 40 25% 97%;
+  --foreground: 210 20% 15%;
+
+  /* Brand */
+  --primary: 120 18% 42%;
+  --primary-foreground: 40 25% 97%;
+
+  /* Secondary */
+  --secondary: 35 35% 86%;
+  --secondary-foreground: 210 20% 15%;
+
+  /* Accent */
+  --accent: 18 35% 60%;
+  --accent-foreground: 40 25% 97%;
+
+  /* Muted */
+  --muted: 35 25% 92%;
+  --muted-foreground: 210 10% 40%;
+
+  /* Cards */
+  --card: 0 0% 100%;
+  --card-foreground: 210 20% 15%;
+
+  /* Inputs */
+  --border: 35 15% 85%;
+  --input: 35 15% 85%;
+  --ring: 120 18% 42%;
+
+  /* Radius */
+  --radius: 1rem;
+}
+
+/* =========================
+   Tailwind v4 Theme Mapping
+========================= */
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* =========================
+   Dark Mode
+========================= */
+
+.dark {
+  --background: 210 20% 10%;
+  --foreground: 40 25% 97%;
+
+  --card: 210 20% 14%;
+  --card-foreground: 40 25% 97%;
+
+  --secondary: 210 15% 18%;
+  --secondary-foreground: 40 25% 97%;
+
+  --muted: 210 15% 18%;
+  --muted-foreground: 210 10% 70%;
+
+  --border: 210 15% 25%;
+  --input: 210 15% 25%;
+}
+
+/* =========================
+   Base Styles
+========================= */
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================
+   Utilities
+========================= */
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.2);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
